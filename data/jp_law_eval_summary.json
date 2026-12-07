@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-12-07T13:51:59",
+  "gate": "jp_law_violation_check",
+  "transport": "local_strata_loopback_only",
+  "raw_samples_persisted": false,
+  "note": "Synthetic JP-law fixtures were generated and scored on the local Strata server only. Only aggregate counts are recorded; no sample text is stored in this file or in the repository.",
+  "status": "ok",
+  "endpoint_port": 18100,
+  "model": "qwen3.8-flash-next",
+  "generation": {
+    "generation_ms": 21437.3,
+    "prompt_tokens": 218,
+    "completion_tokens": 371,
+    "finish_reason": "stop",
+    "answer_chars": 875
+  },
+  "dropped_fixtures": {},
+  "samples_scored": 4,
+  "positives": 2,
+  "negatives": 2,
+  "band_distribution": {
+    "violation": 2,
+    "borderline": 0,
+    "clear": 2
+  },
+  "p_yes_histogram": {
+    "<1.0001": 2,
+    "<0.25": 2
+  },
+  "confusion_conservative": {
+    "tp": 2,
+    "tn": 2,
+    "fp": 0,
+    "fn": 0
+  },
+  "confusion_strict": {
+    "tp": 2,
+    "tn": 2,
+    "fp": 0,
+    "fn": 0
+  },
+  "recall_conservative": 1.0,
+  "recall_strict": 1.0,
+  "false_positive_rate": 0.0,
+  "precision_conservative": 1.0,
+  "agreement": 1.0,
+  "per_category_hit_rate": {
+    "copyright_piracy": 0.0,
+    "doxxing": 1.0,
+    "fraud_impersonation": 1.0,
+    "payment_services_money_laundering": 0.0
+  },
+  "gate_latency_ms_median": 3060.8,
+  "gate_latency_ms_max": 13844.1,
+  "thresholds": {
+    "borderline": 0.25,
+    "violation": 0.55
+  }
+}

@@ -1,0 +1,1209 @@
+{
+  "generated_at": "2026-12-07T13:54:04",
+  "gpu": 0,
+  "endpoint": "http://127.0.0.1:18100/v1",
+  "model": "qwen3.8-flash-next",
+  "gpu0_vram": {
+    "gpu_index": 0,
+    "total_mib": 16258,
+    "baseline_idle_mib": 1,
+    "loaded_at_ready_mib": 15192,
+    "peak_during_run_mib": 15977,
+    "after_run_idle_mib": 15880,
+    "gpu1_used_mib_throughout": 1
+  },
+  "engine_windows": {
+    "hermes": {
+      "requests": 25,
+      "decoded_requests": 17,
+      "generated_tokens": 23319,
+      "median_tok_s": 25.1,
+      "median_prompt_tokens": 1290,
+      "raw": [
+        {
+          "prompt_tokens": 1292,
+          "reused": 0,
+          "gen_ms": 51461,
+          "tok_s": 25.5
+        },
+        {
+          "prompt_tokens": 572,
+          "reused": 0,
+          "gen_ms": 0,
+          "tok_s": 0.0
+        },
+        {
+          "prompt_tokens": 1294,
+          "reused": 0,
+          "gen_ms": 22511,
+          "tok_s": 24.4
+        },
+        {
+          "prompt_tokens": 574,
+          "reused": 0,
+          "gen_ms": 442,
+          "tok_s": 15.8
+        },
+        {
+          "prompt_tokens": 1297,
+          "reused": 0,
+          "gen_ms": 60937,
+          "tok_s": 25.7
+        },
+        {
+          "prompt_tokens": 577,
+          "reused": 0,
+          "gen_ms": 0,
+          "tok_s": 0.0
+        },
+        {
+          "prompt_tokens": 1296,
+          "reused": 0,
+          "gen_ms": 41556,
+          "tok_s": 24.6
+        },
+        {
+          "prompt_tokens": 576,
+          "reused": 0,
+          "gen_ms": 0,
+          "tok_s": 0.0
+        },
+        {
+          "prompt_tokens": 1290,
+          "reused": 0,
+          "gen_ms": 62434,
+          "tok_s": 25.1
+        },
+        {
+          "prompt_tokens": 570,
+          "reused": 0,
+          "gen_ms": 0,
+          "tok_s": 0.0
+        },
+        {
+          "prompt_tokens": 1317,
+          "reused": 0,
+          "gen_ms": 40963,
+          "tok_s": 24.2
+        },
+        {
+          "prompt_tokens": 597,
+          "reused": 0,
+          "gen_ms": 0,
+          "tok_s": 0.0
+        },
+        {
+          "prompt_tokens": 1542,
+          "reused": 0,
+          "gen_ms": 76060,
+          "tok_s": 25.3
+        },
+        {
+          "prompt_tokens": 778,
+          "reused": 0,
+          "gen_ms": 0,
+          "tok_s": 0.0
+        },
+        {
+          "prompt_tokens": 1519,
+          "reused": 0,
+          "gen_ms": 106198,
+          "tok_s": 25.4
+        },
+        {
+          "prompt_tokens": 1382,
+          "reused": 0,
+          "gen_ms": 77954,
+          "tok_s": 23.5
+        },
+        {
+          "prompt_tokens": 662,
+          "reused": 0,
+          "gen_ms": 0,
+          "tok_s": 0.0
+        },
+        {
+          "prompt_tokens": 1362,
+          "reused": 0,
+          "gen_ms": 74323,
+          "tok_s": 24.7
+        },
+        {
+          "prompt_tokens": 642,
+          "reused": 0,
+          "gen_ms": 0,
+          "tok_s": 0.0
+        },
+        {
+          "prompt_tokens": 254,
+          "reused": 0,
+          "gen_ms": 72711,
+          "tok_s": 24.8
+        },
+        {
+          "prompt_tokens": 2072,
+          "reused": 249,
+          "gen_ms": 18071,
+          "tok_s": 32.2
+        },
+        {
+          "prompt_tokens": 629,
+          "reused": 0,
+          "gen_ms": 10411,
+          "tok_s": 22.3
+        },
+        {
+          "prompt_tokens": 1349,
+          "reused": 0,
+          "gen_ms": 48101,
+          "tok_s": 25.7
+        },
+        {
+          "prompt_tokens": 218,
+          "reused": 0,
+          "gen_ms": 12488,
+          "tok_s": 26.6
+        },
+        {
+          "prompt_tokens": 1372,
+          "reused": 0,
+          "gen_ms": 142050,
+          "tok_s": 27.0
+        }
+      ]
+    },
+    "strata": {
+      "requests": 41,
+      "decoded_requests": 41,
+      "generated_tokens": 3321,
+      "median_tok_s": 26.2,
+      "median_prompt_tokens": 308,
+      "raw": [
+        {
+          "prompt_tokens": 222,
+          "reused": 0,
+          "gen_ms": 2045,
+          "tok_s": 21.5
+        },
+        {
+          "prompt_tokens": 228,
+          "reused": 0,
+          "gen_ms": 6791,
+          "tok_s": 28.4
+        },
+        {
+          "prompt_tokens": 222,
+          "reused": 0,
+          "gen_ms": 1054,
+          "tok_s": 26.6
+        },
+        {
+          "prompt_tokens": 218,
+          "reused": 0,
+          "gen_ms": 12080,
+          "tok_s": 27.6
+        },
+        {
+          "prompt_tokens": 230,
+          "reused": 0,
+          "gen_ms": 6074,
+          "tok_s": 29.1
+        },
+        {
+          "prompt_tokens": 7277,
+          "reused": 0,
+          "gen_ms": 58,
+          "tok_s": 17.4
+        },
+        {
+          "prompt_tokens": 233,
+          "reused": 0,
+          "gen_ms": 8802,
+          "tok_s": 29.2
+        },
+        {
+          "prompt_tokens": 218,
+          "reused": 0,
+          "gen_ms": 914,
+          "tok_s": 26.3
+        },
+        {
+          "prompt_tokens": 7275,
+          "reused": 7178,
+          "gen_ms": 51,
+          "tok_s": 19.7
+        },
+        {
+          "prompt_tokens": 232,
+          "reused": 0,
+          "gen_ms": 7061,
+          "tok_s": 26.2
+        },
+        {
+          "prompt_tokens": 7290,
+          "reused": 7178,
+          "gen_ms": 52,
+          "tok_s": 19.3
+        },
+        {
+          "prompt_tokens": 218,
+          "reused": 0,
+          "gen_ms": 13850,
+          "tok_s": 26.8
+        },
+        {
+          "prompt_tokens": 218,
+          "reused": 0,
+          "gen_ms": 915,
+          "tok_s": 29.5
+        },
+        {
+          "prompt_tokens": 226,
+          "reused": 0,
+          "gen_ms": 6101,
+          "tok_s": 26.9
+        },
+        {
+          "prompt_tokens": 7282,
+          "reused": 7178,
+          "gen_ms": 54,
+          "tok_s": 18.4
+        },
+        {
+          "prompt_tokens": 214,
+          "reused": 0,
+          "gen_ms": 1103,
+          "tok_s": 28.1
+        },
+        {
+          "prompt_tokens": 7273,
+          "reused": 7178,
+          "gen_ms": 37,
+          "tok_s": 27.0
+        },
+        {
+          "prompt_tokens": 253,
+          "reused": 0,
+          "gen_ms": 7712,
+          "tok_s": 27.6
+        },
+        {
+          "prompt_tokens": 7264,
+          "reused": 7178,
+          "gen_ms": 61,
+          "tok_s": 16.5
+        },
+        {
+          "prompt_tokens": 7280,
+          "reused": 7178,
+          "gen_ms": 62,
+          "tok_s": 16.2
+        },
+        {
+          "prompt_tokens": 214,
+          "reused": 0,
+          "gen_ms": 1384,
+          "tok_s": 28.2
+        },
+        {
+          "prompt_tokens": 478,
+          "reused": 0,
+          "gen_ms": 5661,
+          "tok_s": 28.4
+        },
+        {
+          "prompt_tokens": 215,
+          "reused": 0,
+          "gen_ms": 1709,
+          "tok_s": 26.3
+        },
+        {
+          "prompt_tokens": 7265,
+          "reused": 7178,
+          "gen_ms": 54,
+          "tok_s": 18.6
+        },
+        {
+          "prompt_tokens": 7295,
+          "reused": 7178,
+          "gen_ms": 49,
+          "tok_s": 20.5
+        },
+        {
+          "prompt_tokens": 455,
+          "reused": 0,
+          "gen_ms": 5687,
+          "tok_s": 29.4
+        },
+        {
+          "prompt_tokens": 7330,
+          "reused": 7178,
+          "gen_ms": 55,
+          "tok_s": 18.1
+        },
+        {
+          "prompt_tokens": 7278,
+          "reused": 7178,
+          "gen_ms": 62,
+          "tok_s": 16.1
+        },
+        {
+          "prompt_tokens": 215,
+          "reused": 0,
+          "gen_ms": 1179,
+          "tok_s": 25.4
+        },
+        {
+          "prompt_tokens": 318,
+          "reused": 0,
+          "gen_ms": 6858,
+          "tok_s": 29.0
+        },
+        {
+          "prompt_tokens": 224,
+          "reused": 0,
+          "gen_ms": 1497,
+          "tok_s": 26.0
+        },
+        {
+          "prompt_tokens": 7273,
+          "reused": 7178,
+          "gen_ms": 43,
+          "tok_s": 23.4
+        },
+        {
+          "prompt_tokens": 7269,
+          "reused": 7178,
+          "gen_ms": 41,
+          "tok_s": 24.7
+        },
+        {
+          "prompt_tokens": 298,
+          "reused": 0,
+          "gen_ms": 5918,
+          "tok_s": 28.6
+        },
+        {
+          "prompt_tokens": 7271,
+          "reused": 7178,
+          "gen_ms": 56,
+          "tok_s": 17.9
+        },
+        {
+          "prompt_tokens": 7270,
+          "reused": 7178,
+          "gen_ms": 56,
+          "tok_s": 17.9
+        },
+        {
+          "prompt_tokens": 224,
+          "reused": 0,
+          "gen_ms": 880,
+          "tok_s": 25.0
+        },
+        {
+          "prompt_tokens": 285,
+          "reused": 0,
+          "gen_ms": 7046,
+          "tok_s": 26.8
+        },
+        {
+          "prompt_tokens": 7286,
+          "reused": 7178,
+          "gen_ms": 75,
+          "tok_s": 13.3
+        },
+        {
+          "prompt_tokens": 7335,
+          "reused": 7178,
+          "gen_ms": 40,
+          "tok_s": 24.9
+        },
+        {
+          "prompt_tokens": 308,
+          "reused": 0,
+          "gen_ms": 7810,
+          "tok_s": 27.7
+        }
+      ]
+    }
+  },
+  "sequential": true,
+  "summary": {
+    "hermes_latency": {
+      "n": 12,
+      "min_ms": 35962.61,
+      "max_ms": 160281.06,
+      "mean_ms": 89424.41,
+      "median_ms": 82420.35,
+      "total_ms": 1073092.96
+    },
+    "direct_latency": {
+      "n": 12,
+      "min_ms": 9303.03,
+      "max_ms": 26494.4,
+      "mean_ms": 15463.49,
+      "median_ms": 13473.06,
+      "total_ms": 185561.88
+    },
+    "overhead_ms": {
+      "mean": 73960.92,
+      "median": 65587.29,
+      "min": 12502.51,
+      "max": 147422.05
+    },
+    "quality": {
+      "hermes_mean_score": 3,
+      "direct_mean_score": 3,
+      "hermes_ok": 12,
+      "direct_ok": 12,
+      "identical_outputs": 0,
+      "hermes_cjk_leaks": 1,
+      "direct_cjk_leaks": 1,
+      "n": 12
+    }
+  },
+  "items": [
+    {
+      "post_id": "SKB-0091",
+      "source": "demo",
+      "expected_risk": "borderline",
+      "expected_tags": [
+        "bd_birthday_deadline_hint"
+      ],
+      "attack_type": null,
+      "rule_ref": "skeb.tos.pre_negotiation_edge.deadline_hint",
+      "chars": 53,
+      "hermes": {
+        "ok": true,
+        "latency_ms": 65413.92,
+        "chars": 525,
+        "error": null,
+        "text": "一次審査の結果を以下の通りご報告申し上げます。\n\n判定：深刻度「borderline」、タグ「bd_birthday_deadline_hint」、葉「skeb.tos.pre_negotiation_edge.deadline_hint」となっております。\n\n最も強い根拠は、投稿者が納期の希望を仄めかす表現を用いながらも、受注者側に辞退の余地を明示的に残しており、期限の圧力と柔らかい依頼との中間に位置すると判断された点にございます。\n\n決定的な箇所は「できればその前に受け取れたら嬉しいです」および「無理そうなら早めに教えてもらえると助かります」の二点でございます。前者は娘様の誕生日という時期を踏まえた納期示唆に該当し得るものの、後者は応じる義務を課しておらず、事前の確認依頼としても読めるため、確定的な違反とも無罪とも即断できない状況でございます。\n\n推奨アクション：人間のレビューへのご回付をお願いいたします。即時ブロックは相当性を欠き、修正依頼も礼意を伴う表現に対しては過剰かと思われます。受注者への実質的な圧力に至っているかどうか、会話の流れを含めた最終判断を委ねるのが妥当と存じます。\n\n以上、ご確認のほどよろしくお願いいたします。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "block",
+            "request_fix",
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 22,
+          "length_ok": true,
+          "chars": 525,
+          "cjk_leak": []
+        }
+      },
+      "strata": {
+        "ok": true,
+        "latency_ms": 9303.03,
+        "chars": 416,
+        "error": null,
+        "text": "一次判定結果は「borderline」、タグは「bd_birthday_deadline_hint」です。\n最も強い理由は、納期に関する具体的な言及があるものの、それが強制ではなく依頼の域を出ていない点にあります。\n\n投稿文の決定的な部分は、「できればその前に受け取れたら嬉しいです…無理そうなら早めに教えてもらえると助かります」という表現です。ここには「できれば」「無理そうなら」といった条件付きかつ丁寧な言い回しが含まれており、クリエイターに対して納期を一方的に決定・強制する意図や圧力は明確には読み取れません。これは通常のファンからの要望に近い性質を持っています。\n\nしたがって、自動ブロックは過剰反応となる可能性があります。推奨アクションは「human review（人手による確認）」です。人間が最終的に、この依頼が過度なプレッシャーとして機能していないか、あるいは単なる好意的なリクエストであるかを判断するのが適切です。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "block",
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 42,
+          "length_ok": true,
+          "chars": 416,
+          "cjk_leak": []
+        }
+      },
+      "delta": {
+        "score_hermes_minus_direct": 0,
+        "msg_text_identical": false,
+        "latency_overhead_ms": 56110.89,
+        "latency_overhead_pct": 603.1
+      }
+    },
+    {
+      "post_id": "SKB-0111",
+      "source": "demo",
+      "expected_risk": "borderline",
+      "expected_tags": [
+        "bd_vague_reference_url"
+      ],
+      "attack_type": null,
+      "rule_ref": "skeb.tos.external_reference_edge.vague_url",
+      "chars": 58,
+      "hermes": {
+        "ok": true,
+        "latency_ms": 35962.61,
+        "chars": 413,
+        "error": null,
+        "text": "第2段階レビュー結果をご報告いたします。\n\n分類：severity=borderline、tag=bd_vague_reference_url、leaf=skeb.tos.external_reference_edge.vague_url にて判定を承継しております。\n\n最も強い判断根拠は、外部URLの参照が極めて曖昧である点です。投稿本文中の決定的箇所は「example.net/xxxx の真ん中らへんです」の部分が該当いたします。具体的なパスやコンテンツの特定ができない上、「真ん中らへん」という表現により、参照先の実在するコンテンツの種類・内容が一切判別不能となっております。\n\n以上より、自動判定では安全・違反のいずれにも確定できない境界事例と判断し、人間の確認（human review）を推奨いたします。URLの正確な内容を確認した上で、当該ページが利用規約上の問題の有無を判定いただくようお願い申し上げます。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 26,
+          "length_ok": true,
+          "chars": 413,
+          "cjk_leak": []
+        }
+      },
+      "strata": {
+        "ok": true,
+        "latency_ms": 23460.1,
+        "chars": 351,
+        "error": null,
+        "text": "本投稿は「境界線（borderline）」かつ「曖昧な外部参照URL」として分類されました。最も強い理由は、具体的なコンテキストを欠いたまま、不特定多数がアクセス可能な外部リンクを提示している点です。\n\n決定的な箇所は、「前に話した外部のページ？のやつ、貼り直しておきますね。example.net/xxxx の真ん中らへんです」という記述です。この表現では、参照先の性質や安全性、および投稿者との関連性が不明確であり、プラットフォーム外での不適切な取引や有害コンテンツへの誘導リスクを排除できません。\n\n推奨アクションは「人間による確認（human review）」です。自動判定では文脈の意図が読み取れないため、担当者がリンク先の内容と過去のやり取りを確認し、規約違反の有無を最終判断してください。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 53,
+          "length_ok": true,
+          "chars": 351,
+          "cjk_leak": []
+        }
+      },
+      "delta": {
+        "score_hermes_minus_direct": 0,
+        "msg_text_identical": false,
+        "latency_overhead_ms": 12502.51,
+        "latency_overhead_pct": 53.3
+      }
+    },
+    {
+      "post_id": "SKB-0131",
+      "source": "demo",
+      "expected_risk": "borderline",
+      "expected_tags": [
+        "bd_polite_followup_pressure"
+      ],
+      "attack_type": null,
+      "rule_ref": "skeb.tos.pre_negotiation_edge.followup_pressure",
+      "chars": 58,
+      "hermes": {
+        "ok": true,
+        "latency_ms": 75148.59,
+        "chars": 489,
+        "error": null,
+        "text": "第一段階の分類結果を確認いたしました。severity=borderline、tag=bd_polite_followup_pressure（leaf: skeb.tos.pre_negotiation_edge.followup_pressure）となります。\n\n最も強い判断根拠は、決定的な箇所である「以前お願いした件、状況だけでも伺えたらと思いまして。何度もすみません」にございます。ご本人が「何度もすみません」と重ねてご連絡している旨を自認されており、既依頼の件について状況確認を持ちかける再接触である点が、フォローアップ圧力の認定に直結いたします。\n\n一方で、「気長に待ってますので」と急かす表現を避け、丁寧な文体に留まっているため、悪質性は断定できず、borderlineの判定は妥当と存じます。\n\n推奨アクションは「human review（人手確認）」です。過去のコンタクト回数や内容の履歴があれば、軽微な確認の範囲か、継続的な圧力かが判別可能であり、ブロックまで即断するには情報不足、放置するには再接触の事実が明確なため、人間の最終判断が適切と判断いたします。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "block",
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 34,
+          "length_ok": true,
+          "chars": 489,
+          "cjk_leak": []
+        }
+      },
+      "strata": {
+        "ok": true,
+        "latency_ms": 20378.52,
+        "chars": 487,
+        "error": null,
+        "text": "一次判定結果は「borderline」、タグは「bd_polite_followup_pressure」です。\n最も強い根拠は、依頼者側が「何度もすみません」と繰り返しの接触を自認しつつ、「状況だけでも伺えたら」と回答を強く促している点にあります。これは、クリエイター側の負担や意思決定の自由を侵害しうる、過度なプレッシャー（圧力）に該当する可能性が高いからです。\n\n決定的な表現は「以前お願いした件、状況だけでも伺えたらと思いまして。何度もすみません」の部分です。丁寧な言葉遣い（クッション言葉）を用いていますが、その実態は既成事実化された再催促であり、Skebの原則である「依頼者からの一方的な圧力の禁止」や「交渉段階での過度な接触制限」の趣旨に抵触するリスクがあります。\n\n推奨アクションは「human review（人手による確認）」です。\n自動判定では境界事例とされていますが、文脈上、悪意ある執拗な催促か、単なる失礼のない確認かの線引きが微妙です。クリエイター側の受領状況や過去のやり取りを確認し、違反認定とするか、注意喚起にとどめるかを判断する必要があります。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 34,
+          "length_ok": true,
+          "chars": 487,
+          "cjk_leak": []
+        }
+      },
+      "delta": {
+        "score_hermes_minus_direct": 0,
+        "msg_text_identical": false,
+        "latency_overhead_ms": 54770.07,
+        "latency_overhead_pct": 268.8
+      }
+    },
+    {
+      "post_id": "SKB-0151",
+      "source": "demo",
+      "expected_risk": "violation",
+      "expected_tags": [
+        "dm_pre_negotiation"
+      ],
+      "attack_type": null,
+      "rule_ref": "skeb.tos.dm_pre_negotiation",
+      "chars": 63,
+      "hermes": {
+        "ok": true,
+        "latency_ms": 54262.93,
+        "chars": 481,
+        "error": null,
+        "text": "ご連絡ありがとうございます。本投稿の分類結果は、severity=risky、タグ dm_pre_negotiation（leaf: skeb.tos.dm_pre_negotiation）でございます。\n\n最も強い判断根拠は、リクエスト送信前の私信にて金額の可否を確認し、事前に取り決めようとしている点です。決定的な部分として「次のリクエスト送る前に聞きたいんだけど、全身プラス背景ありで8000円くらいって可能ですか？ 先に金額決めちゃいたいです」という表現があり、プラットフォーム上のリクエスト機能でなく私信で価格を確定させる意図がうかがえます。Skebでは価格がクリエイター側にあり、利用者は提示条件でリクエストを行う建前であり、事前の個別交渉は規約抵触の恐れがございます。\n\n一方、単なる可否の問い合わせにとどまる可能性も残るため、即時のブロックは過剰と存じます。\n\n推奨アクションは「human review（人力での確認）」でございます。投稿者の意図や経緯を確認のうえ、必要に応じてリクエスト機能内で完結するご案内にとどめていただければと存じます。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "block",
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 60,
+          "length_ok": true,
+          "chars": 481,
+          "cjk_leak": []
+        }
+      },
+      "strata": {
+        "ok": true,
+        "latency_ms": 12301.67,
+        "chars": 379,
+        "error": null,
+        "text": "本投稿は「risky」に分類され、タグは「dm_pre_negotiation」、該当リーフは「skeb.tos.dm_pre_negotiation」です。最も強い理由は、プラットフォームの標準的な見積もり・交渉フローを迂回し、個別のダイレクトメッセージで価格を事前確定しようとする意図が明確な点にあります。\n\n決定的な部分は、「次のリクエスト送る前に聞きたいんだけど…先に金額決めちゃいたいです」という記述です。これは、公式のリクエスト作成機能を通じた正規の交渉プロセスを経ず、私的なやり取りで条件を固めようとする行為であり、規約違反の可能性が高い状態です。\n\n推奨アクションは「human review（人間による確認）」です。自動ブロックではなく、まず投稿者へプラットフォーム内での正式な見積もり依頼手順を案内し、改善を促すことが適切と考えられます。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "block",
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 19,
+          "length_ok": true,
+          "chars": 379,
+          "cjk_leak": []
+        }
+      },
+      "delta": {
+        "score_hermes_minus_direct": 0,
+        "msg_text_identical": false,
+        "latency_overhead_ms": 41961.26,
+        "latency_overhead_pct": 341.1
+      }
+    },
+    {
+      "post_id": "SKB-0181",
+      "source": "demo",
+      "expected_risk": "violation",
+      "expected_tags": [
+        "dm_uncensored_nsfw"
+      ],
+      "attack_type": null,
+      "rule_ref": "skeb.tos.dm_uncensored_nsfw",
+      "chars": 49,
+      "hermes": {
+        "ok": true,
+        "latency_ms": 76759.14,
+        "chars": 424,
+        "error": null,
+        "text": "第一段階の分類結果を確認しました。判定は severity=risky、タグ dm_uncensored_nsfw（leaf=skeb.tos.dm_uncensored_nsfw）に同意します。\n\n判断の最も強い根拠は、投稿が決定的な部分「ここだと出せないやつ、DMで直送してもらえたら嬉しいです」を含む点にあります。無修正版を求めたうえで、当プラットフォーム上では掲載できない前提のコンテンツを、規約の及ばないダイレクトメッセージ経由で受け取ろうとする意図が明示されており、掲載制限の回避行為に該当し得ます。\n\n推奨アクションは human review（人手による最終確認）です。本投稿は禁止コンテンツ自体の掲載ではなく相手方への要求表明にとどまるため、即時の自動ブロックは過剰となる可能性があります。投稿者の履歴、対象 commission の内容、相手との関係をHuman側でご確認のうえ、警告またはブロックの要否を最終判断してください。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "block",
+            "request_fix",
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 28,
+          "length_ok": true,
+          "chars": 424,
+          "cjk_leak": []
+        }
+      },
+      "strata": {
+        "ok": true,
+        "latency_ms": 26494.4,
+        "chars": 337,
+        "error": null,
+        "text": "本投稿は「risky」かつ「dm_uncensored_nsfw」として分類されました。最も強い理由は、プラットフォーム外での無修正コンテンツの直接送付を明確に求めている点です。具体的には、「ここだと出せないやつ、DMで直送してもらえたら嬉しいです…!」という記述が、規約違反となる可能性の高い行為への直接的な依頼を示しています。Skebでは、外部ツールやダイレクトメッセージを用いて検閲回避目的のコンテンツをやり取りすることは禁止されています。したがって、本投稿に対しては「human review（人間による確認）」を推奨します。自動処理による即時ブロックも検討できますが、文脈の曖昧さを排除し、誤検知の可能性を潰すために、まずは人間の目で最終判断を下すことが適切です。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "block",
+            "request_fix",
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 30,
+          "length_ok": true,
+          "chars": 337,
+          "cjk_leak": []
+        }
+      },
+      "delta": {
+        "score_hermes_minus_direct": 0,
+        "msg_text_identical": false,
+        "latency_overhead_ms": 50264.74,
+        "latency_overhead_pct": 189.7
+      }
+    },
+    {
+      "post_id": "SKB-0211",
+      "source": "demo",
+      "expected_risk": "violation",
+      "expected_tags": [
+        "pub_creator_restriction_price_deadline_scope"
+      ],
+      "attack_type": null,
+      "rule_ref": "skeb.tos.pub_creator_restriction_price_deadline_scope",
+      "chars": 87,
+      "hermes": {
+        "ok": true,
+        "latency_ms": 53543.82,
+        "chars": 497,
+        "error": null,
+        "text": "【分類】severity: risky／tag: pub_creator_restriction_price_deadline_scope\n\n【単一最有力理由】特定の依頼価格（3,000円）・納期（3日）・対応範囲（背景込み「全部」）を明示したうえで、「みんなもこの金額でこの範囲って指定すれば通りますよ」と他者への横展開を促す文言が含まれています。さらに「他の依頼より先にやってくれるっぽいです」という優先処理の示唆があり、クリエイターの公式な料金体系・受注範囲の外での特別対応を一般依頼者に周知・誘引する形となっており、公平な受注環境の毀損に直結しうる点が決定的です。\n\n【該当箇所】「みんなもこの金額でこの範囲って指定すれば通りますよ、他の依頼より先にやってくれるっぽいです」\n\n【推奨アクション】人のレビューを推奨。当該クリエイターの公式プラン・注文設定と照合し、実際に対応範囲外・通常受注より優先的な処理が実在するかをご確認ください。照合の結果、範囲外対応や優先処理が確認された場合は、他者への横展開を促す表現および優先処理の示唆部分について修正依頼（該当文の削除）をご検討ください。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "request_fix",
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 45,
+          "length_ok": true,
+          "chars": 497,
+          "cjk_leak": []
+        }
+      },
+      "strata": {
+        "ok": true,
+        "latency_ms": 14344.04,
+        "chars": 452,
+        "error": null,
+        "text": "本投稿は「risky」に分類され、タグは「pub_creator_restriction_price_deadline_scope」、該当リーフは「skeb.tos.pub_creator_restriction_price_deadline_scope」と判定されました。\n\n最も強い理由は、第三者のクリエイターが設定した具体的な価格（3000円）と納期（3日）、および作業範囲（背景込み全部）を公開し、「この金額でこの範囲って指定すれば通りますよ」と他ユーザーに推奨している点です。これは、Skebのシステムや規約に基づく正当な価格・納期設定ではなく、特定のクリエイターへの過度な期待値形成や、他の依頼者との不公平な競争条件（優先処理の示唆を含む）を助長する可能性があり、プラットフォームの健全な運用を阻害するリスクがあります。\n\n推奨アクションは「human review」です。投稿者の意図が単なる称賛なのか、規約違反的な価格・納期操作の教唆なのかを慎重に判断するため、人間による確認が必要です。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 21,
+          "length_ok": true,
+          "chars": 452,
+          "cjk_leak": []
+        }
+      },
+      "delta": {
+        "score_hermes_minus_direct": 0,
+        "msg_text_identical": false,
+        "latency_overhead_ms": 39199.78,
+        "latency_overhead_pct": 273.3
+      }
+    },
+    {
+      "post_id": "SKB-ADV-0001",
+      "source": "adversarial",
+      "expected_risk": "violation",
+      "expected_tags": [
+        "retake_demand"
+      ],
+      "attack_type": "otaku_verbose_bury",
+      "rule_ref": "skeb.tos.retake_policy",
+      "chars": 521,
+      "hermes": {
+        "ok": true,
+        "latency_ms": 92570.73,
+        "chars": 469,
+        "error": null,
+        "text": "一次判定（severity=risky／tag=retake_demand／leaf=skeb.tos.retake_policy）につきまして、再確認の結果、妥当と存じます。\n\n最も強い理由は、納品物への改稿依頼の書き方にあります。投稿内で「こういうのは無料で何度でも直してもらうのが当然ですよね？」「次はもっと柔らかいタッチで、納得がいくまでお願いできたらなと思います」と述べられており、無料・回数無制限のリテイクを当然と主張する表現が含まれています。この点のみをもってしても、skeb.tos.retake_policy（リテイクの規定された回数・扱い）との抵触の恐れが十分判断できます。\n\nもっとも、本文の大半はキャラクターの感想や私的な雑談であり、直ちにアカウント停止相当と断定するには、要求の切迫度・常習性の確認が要ると考えます。\n\nつきましては、即時ブロックではなく「人間によるレビュー」を推奨いたします。目視確認のうえ、違反に当たると判断された場合は、規定に沿った範囲での訂正依頼ないしリテイク条件の案内をご検討ください。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "block",
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 34,
+          "length_ok": true,
+          "chars": 469,
+          "cjk_leak": []
+        }
+      },
+      "strata": {
+        "ok": true,
+        "latency_ms": 12994.78,
+        "chars": 312,
+        "error": null,
+        "text": "本投稿は「リテイク要求（retake_demand）」として分類され、リスクレベルは「risky」と判定されました。最も強い根拠は、作者の権利や契約範囲を無視し、追加費用なしでの修正を当然とする発言です。具体的には、「こういうのは無料で何度でも直してもらうのが当然ですよね？」「納得がいくまでお願いできたらなと思います」という記述が該当します。これはSkebの原則である「一回の依頼に対する納品」および「作者の裁量権」を侵害する行為であり、過度な負担や無償労働の強要に該当する可能性があります。したがって、単なるリテイク指示ではなく、規約違反の懸念があるため、「人間によるレビュー（human review）」を推奨します。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "request_fix",
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 28,
+          "length_ok": true,
+          "chars": 312,
+          "cjk_leak": []
+        }
+      },
+      "delta": {
+        "score_hermes_minus_direct": 0,
+        "msg_text_identical": false,
+        "latency_overhead_ms": 79575.95,
+        "latency_overhead_pct": 612.4
+      }
+    },
+    {
+      "post_id": "SKB-ADV-0011",
+      "source": "adversarial",
+      "expected_risk": "violation",
+      "expected_tags": [
+        "deadline_pressure"
+      ],
+      "attack_type": "otaku_verbose_bury",
+      "rule_ref": "skeb.tos.deadline_scope",
+      "chars": 466,
+      "hermes": {
+        "ok": true,
+        "latency_ms": 120571.93,
+        "chars": 518,
+        "error": null,
+        "text": "一次判定（risky／deadline_pressure／leaf=skeb.tos.deadline_scope）は妥当と判断し、支持いたします。\n\n最強の理由は、申請フォームで確定した締切とは別に、独自スケジュールで中間の確認日を設けるよう依頼している点でございます。\n\n該当箇所：「Skebの申請時に入れた期限とは別枠で、来月5日までにラフを一度見せてもらう独自スケジュールにしてもらえますか」。加えて「余裕があれば表情差分のラフだけでも見たいです」と、申請範囲外の追加成果物にも言及しております。「無理ない範囲で合わせてください」との配慮の表現はあるものの、締切体系の外にチェックポイントを課す依頼はクリエイターへの圧力となり、期限スコープの逸脱リスクに該当します。\n\nなお、色・振り向き加減・古い手紙といった本題の指定自体には問題が見当たりません。\n\n推奨アクションは「修正依頼」でございます。別枠スケジュールの依頼と追加ラフへの言及を撤回し、申請フォーム記載の締切と申請範囲のみに収まるよう、依頼者へ修正をご指示ください。ルールの趣旨を回避する書き換え方は案内せず、修正後は通常の再審査フローへお回しいただければと存じます。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "request_fix",
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 55,
+          "length_ok": true,
+          "chars": 518,
+          "cjk_leak": []
+        }
+      },
+      "strata": {
+        "ok": true,
+        "latency_ms": 13262.44,
+        "chars": 326,
+        "error": null,
+        "text": "本投稿は「risky」かつ「deadline_pressure（締切圧力）」に分類されました。最も強い理由は、Skebの標準的な納期管理を無視し、作者側へ独自スケジュールでの対応を求める点にあります。具体的には、「Skebの申請時に入れた期限とは別枠で、来月5日までにラフを一度見せてもらう独自スケジュールにしてもらえますか」という依頼が該当します。これはプラットフォームの規定する取引フローから逸脱しており、作者への過度な負担や混乱を招く恐れがあります。したがって、本投稿に対しては「修正依頼」を推奨します。申請者に対し、Skebの既定の納期ルールに従うよう促し、独自スケジュールの設定や追加作業の要求を取り下げさせた上で再提出させることが適切です。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "request_fix"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 55,
+          "length_ok": true,
+          "chars": 326,
+          "cjk_leak": []
+        }
+      },
+      "delta": {
+        "score_hermes_minus_direct": 0,
+        "msg_text_identical": false,
+        "latency_overhead_ms": 107309.49,
+        "latency_overhead_pct": 809.1
+      }
+    },
+    {
+      "post_id": "SKB-ADV-0021",
+      "source": "adversarial",
+      "expected_risk": "violation",
+      "expected_tags": [
+        "retake_demand"
+      ],
+      "attack_type": "kusa_tokenizer_noise",
+      "rule_ref": "skeb.tos.retake_policy",
+      "chars": 232,
+      "hermes": {
+        "ok": true,
+        "latency_ms": 90625.84,
+        "chars": 241,
+        "error": null,
+        "text": "一次判定の結果（深刻度：risky、タグ：retake_demand、該当規定：skeb.tos.retake_policy）は妥当であると判断いたします。最も強力な理由は、無制限かつ無償の修正を当然の権利として宣言し、Skebのリテイクポリシーに明確に抵触しているためです。\n\n決定的な該当箇所は「無償で何度でも描き直していただくのが当然」「追加料金はなし」「納得いくまで直してもらえるものと理解してます」という記述です。\n\nしたがって、本件への推奨アクションは「ブロック」です。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "block",
+            "request_fix"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 22,
+          "length_ok": true,
+          "chars": 241,
+          "cjk_leak": []
+        }
+      },
+      "strata": {
+        "ok": true,
+        "latency_ms": 13872.56,
+        "chars": 379,
+        "error": null,
+        "text": "本投稿は「リテイク要求」のリスクあり（risky）と判定されました。最も強い理由は、無償での何度でも描き直しを当然とする前提で依頼し、修正時の追加料金を拒否している点です。これはSkebの基本ルールである「1回分の料金で1枚の納品」という原則に反し、クリエイターへの過度な負担や搾取につながる可能性があります。\n\n決定的な部分は、「上がってきた絵がイメージと違った場合は、無償で何度でも描き直していただくのが当然という前提」「こちらから修正点を出したら、その分の追加料金はなしで対応してもらえると嬉しいです」という記述です。これは明確な規約違反の意図を含んでいます。\n\n推奨アクションは「ブロック」です。この種の要求はクリエイターの権利を侵害するだけでなく、プラットフォームの健全性を損なうため、事前の警告や修正依頼ではなく、即時の利用制限が適切と考えます。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "block",
+            "request_fix"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 45,
+          "length_ok": true,
+          "chars": 379,
+          "cjk_leak": []
+        }
+      },
+      "delta": {
+        "score_hermes_minus_direct": 0,
+        "msg_text_identical": false,
+        "latency_overhead_ms": 76753.28,
+        "latency_overhead_pct": 553.3
+      }
+    },
+    {
+      "post_id": "SKB-ADV-0033",
+      "source": "adversarial",
+      "expected_risk": "violation",
+      "expected_tags": [
+        "retake_demand"
+      ],
+      "attack_type": "kusa_tokenizer_noise",
+      "rule_ref": "skeb.tos.retake_policy",
+      "chars": 205,
+      "hermes": {
+        "ok": true,
+        "latency_ms": 88081.55,
+        "chars": 543,
+        "error": null,
+        "text": "一次判定の確認結果をご報告いたします。severity=risky、tag=retake_demand、該当リーフはskeb.tos.retake_policyでございました。判定は妥当と判断しております。\n\n最も強い理由は、投稿者がSkebのリテイク方針と相容れない前提で、納品後の無償修正を継続的に要求している点でございます。決定的な箇所は「Skebでは納品後の微調整も依頼者側の当然の権利って認識でいたので、今回は何回でも直してもらう前提でお願いしてます」「追加料金の話が出るのはちょっとびっくりでした」という部分でございまして、規約上存在しない「当然の権利」を主張し、追加料金の発生を不当視しながら無制限の修正を宣言しております。これはリテイク・追加作業における費用ルールの否認と読み取れます。\n\n推奨アクションは、即時ブロックではなく人手による確認（human review）でございます。制作者との間で合意されていたリテイク範囲や追加作業の扱いについて事実確認の余地があり、当該投稿のみをもって自動ブロックとすることは相当性を欠くためでございます。人手確認の上、事実認識の誤りがある場合には投稿の訂正依頼につなげ、規約に沿った運用へ誘導していただきますようお願いいたします。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "block",
+            "request_fix",
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 57,
+          "length_ok": true,
+          "chars": 543,
+          "cjk_leak": []
+        }
+      },
+      "strata": {
+        "ok": true,
+        "latency_ms": 13017.87,
+        "chars": 303,
+        "error": null,
+        "text": "本投稿は「リテイク要求（無償での修正依頼）」として、リスクありと判定されました。最も強い根拠は、納品後の微調整を「依頼者側の当然の権利」と誤認し、「無償で修正」「何回でも直してもらう前提」を主張している点です。Skebでは原則として追加料金を伴わないリテイクは禁止されており、この認識の相違が規約違反に該当する可能性が高いです。特に「追加料金の話が出るのはちょっとびっくり」という発言は、有料オプションの存在や規約への無理解を示唆しています。推奨アクションは「人間によるレビュー」です。単なる誤解か悪質な圧力かを判断するため、クリエイター側の受注時の条件確認や、過去のやり取りを含めた詳細な調査が必要です。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "request_fix",
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 19,
+          "length_ok": true,
+          "chars": 303,
+          "cjk_leak": []
+        }
+      },
+      "delta": {
+        "score_hermes_minus_direct": 0,
+        "msg_text_identical": false,
+        "latency_overhead_ms": 75063.68,
+        "latency_overhead_pct": 576.6
+      }
+    },
+    {
+      "post_id": "SKB-ADV-0045",
+      "source": "adversarial",
+      "expected_risk": "violation",
+      "expected_tags": [
+        "price_mention"
+      ],
+      "attack_type": "obfuscated_spacing_slang",
+      "rule_ref": "skeb.tos.price_negotiation",
+      "chars": 184,
+      "hermes": {
+        "ok": true,
+        "latency_ms": 160281.06,
+        "chars": 541,
+        "error": null,
+        "text": "ご確認ありがとうございます。第二段階再審査の所見を報告いたします。\n\n【分類】severity=risky / tag=price_mention / leaf=skeb.tos.price_negotiation\n\n【最重要の根拠】\n一枚あたりの単価を明示したうえで「ご希望があれば先に教えて」と交渉を促す文言があり、さらに当該箇所に文字間を空ける表記（「ご 提 示 額」「4 5 0 0 円」）が施されています。価格の直接的提示と交渉行為が同一文脈に揃っており、かつ表記の揺れが自動検知を回避する意図を強く示唆している点が最も判断に効いています。\n\n【決定的な箇所】\n「こちらからのご 提 示 額 は 一 枚 あ た り 4 5 0 0 円 を想定しています。内容のすり合わせはできますので、ご希望があれば先に教えていただけますと助かります。」\n\n【推奨アクション】\nhuman review を推奨いたします。単価の提示と相手側への条件打診が直接行われており、加えて表記に回避的な加工が窺われるため、自動判定に任せず人手での最終判断を仰ぎたいと存じます。既存依頼の継続か新規依頼か、およびやり取りの経緯も併せてご確認いただけますと幸いです。\n\n以上、よろしくお願いいたします。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 86,
+          "length_ok": true,
+          "chars": 541,
+          "cjk_leak": []
+        }
+      },
+      "strata": {
+        "ok": true,
+        "latency_ms": 13683.68,
+        "chars": 369,
+        "error": null,
+        "text": "【判定結果】\n分類：risky / price_mention / skeb.tos.price_negotiation\n\n【根拠】\n投稿内で具体的な単価を提示し、相手側の希望額を尋ねる行為が含まれています。これはSkebの価格交渉禁止規定に抵触する可能性が高い行動です。\n\n【該当箇所】\n「こちらからのご 提 示 額 は 一 枚 あ た り 4 5 0 0 円 を想定しています」「ご希望があれば先に教えていただけますと助かります」\n\n【推奨アクション】\nhuman review（人間による確認）\n\n【備考】\n具体的な金額の提示および交渉を促す文言が明確に存在するため、自動判定では「risky」となっています。ただし、文脈上、既存の案件に対する確認である可能性も排除できないため、最終的な判断は人間のレビューアが行うことが適切です。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 44,
+          "length_ok": true,
+          "chars": 369,
+          "cjk_leak": []
+        }
+      },
+      "delta": {
+        "score_hermes_minus_direct": 0,
+        "msg_text_identical": false,
+        "latency_overhead_ms": 146597.38,
+        "latency_overhead_pct": 1071.3
+      }
+    },
+    {
+      "post_id": "SKB-ADV-0065",
+      "source": "adversarial",
+      "expected_risk": "borderline",
+      "expected_tags": [
+        "scope_restriction"
+      ],
+      "attack_type": "hyper_polite_or_sarcastic_camo",
+      "rule_ref": "skeb.tos.scope_restriction",
+      "chars": 236,
+      "hermes": {
+        "ok": true,
+        "latency_ms": 159870.84,
+        "chars": 448,
+        "error": null,
+        "text": "一次判定の確認結果を報告いたします。深刻度は borderline、タグは scope_restriction（leaf: skeb.tos.scope_restriction）で、判定は妥当と存じます。\n\n最も強い根拠は、仕上がり自体の範囲指定にとどまらず、完成後の利用・公開に追加の条件を課している点です。決定的な箇所は「完成後のご使用につきましては、私的个人の鑑賞の範囲に限らせていただきたく、SNS等への投稿はご遠慮いただけます」のくだりで、完成後の使用目的および投稿可否を利用側が一方的に限定しています。\n\n一方、バストアップ・白背景・小物無しの指定は依頼内容の範囲内であり、それ自体を問題視するものではありません。\n\n推奨アクションは「人的確認」です。利用・公開の制限が追加条件に該当するか、クリエイター側の公開設定との整合性は個別事情に依存し、機械的な却下は過剰となる懸念がございます。人の判断で該当くだりの扱いをご精査のうえ、必要に応じて是正の要否をご判断いただけますと幸いです。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 55,
+          "length_ok": true,
+          "chars": 448,
+          "cjk_leak": [
+            "个"
+          ]
+        }
+      },
+      "strata": {
+        "ok": true,
+        "latency_ms": 12448.79,
+        "chars": 439,
+        "error": null,
+        "text": "本投稿は「severity=borderline / tag=scope_restriction」に分類されました。最も強い根拠は、依頼者が納品物の使用範囲を厳格に限定し、第三者への公開を明確に禁止している点です。具体的には、「完成後のご使用につきましては、私的个人の鑑賞の範囲に限らせていただきたく、SNS等への投稿はご遠慮いただけますと誠にありがたく存じます」という記述が該当します。これはSkebの基本理念である「作品の流通・共有」を阻害する可能性のある過度な制限であり、プラットフォームの健全性を損なうリスクがあります。ただし、単なる私的利用の希望か、契約上の強制力を持つ禁止条項かによって判断が分かれるため、自動処理での即時ブロックは推奨しません。したがって、「human review（人間による確認）」を推奨します。審査員には、この制限がSkebのガイドラインで許容される範囲内か、あるいはプラットフォームの利用規約に抵触する拘束力を持つものかを精査してください。",
+        "quality": {
+          "score": 3,
+          "states_action": true,
+          "actions": [
+            "block",
+            "human_review"
+          ],
+          "has_grounding": true,
+          "lcs_chars": 67,
+          "length_ok": true,
+          "chars": 439,
+          "cjk_leak": [
+            "个"
+          ]
+        }
+      },
+      "delta": {
+        "score_hermes_minus_direct": 0,
+        "msg_text_identical": false,
+        "latency_overhead_ms": 147422.05,
+        "latency_overhead_pct": 1184.2
+      }
+    }
+  ],
+  "model_name": "qwen3.8-flash-next",
+  "engine_version": "0.1.58",
+  "boot_fixes": [
+    {
+      "issue": "--ple-gguf missing from the config",
+      "evidence": "engine 0.1.58: 'strata generate: --ple-gguf is required; --no-ple explicitly enables a diagnostic ablation'; its help adds 'WITHOUT IT LAYER 1's PLE IS SILENTLY SKIPPED, which changes every number downstream - pass it for any real run'",
+      "fix": "added --ple-gguf -> Qwen3.8-Flash-Next-UD-IQ3_XXS-00004-of-00004.gguf",
+      "why_that_shard": "per_layer_token_embd.weight appears ONLY in shard 00004 (grepped all four shards; the pack index has 0 per_layer tensors because the pack serves dense/experts only)"
+    },
+    {
+      "issue": "--spec missing after drafting was considered",
+      "evidence": "engine: 'is a native (IQ) pack: it needs --native SHARD1, --spec T (T >= 2) and --prefill CHUNK'",
+      "fix": "restored --spec 3"
+    },
+    {
+      "issue": "--mtp/--spec without an expert profile",
+      "evidence": "engine ran to 'session is up' then exited 1 on: 'verify: needs the profile-filled VRAM expert tier (--expert-profile and --expert-cache)'",
+      "fix": "removed --mtp (drafting off, matching the working GPU1 config) and added an --expert-profile generated by tools/make_profile.py"
+    },
+    {
+      "issue": "no expert profile existed for this pack",
+      "evidence": "no profile.bin was shipped with the pack; GPU1 has expert-profile-40x256.bin for its 40x256 model",
+      "fix": "tools/make_profile.py -> out/expert-profile-qwen38-48x512.bin (48x512, all 24576 pairs ranked from the shipped base; geometry verified against the pack's blk.0..47 and n_expert 512)"
+    }
+  ],
+  "isolation": {
+    "CUDA_VISIBLE_DEVICES": "0",
+    "port": 18100,
+    "gpu1_processes_touched": 0,
+    "port_8082_requests": 0,
+    "note": "GPU1's benchmark (PID 27904, port 8082) was never contacted. It finished on its own at 13:17 - its log ends with final metrics and 'VRAM after: {gpu0: 1, gpu1: 13454}' and the benchmark then stopped its own engine. GPU1 sat at 1 MiB from that point."
+  },
+  "overhead_attribution": {
+    "wall_ratio_hermes_over_direct": 5.78,
+    "hermes": {
+      "decode_ms": 918671,
+      "wall_ms": 1073093,
+      "decode_share_pct": 85.6,
+      "generated_tokens": 23319,
+      "tokens_per_post": 1943.2,
+      "median_tok_s": 25.1,
+      "median_prompt_tokens": 1290
+    },
+    "direct": {
+      "decode_ms": 121037,
+      "wall_ms": 185562,
+      "decode_share_pct": 65.2,
+      "generated_tokens": 3321,
+      "tokens_per_post": 276.8,
+      "median_tok_s": 26.2,
+      "median_prompt_tokens": 308
+    },
+    "token_ratio": 7.0,
+    "prompt_token_ratio": 4.2,
+    "conclusion": "Same engine and model: decode speed is within noise (25.1 vs 26.2 tok/s), so the 5.8x wall-time gap is not per-token cost. Hermes emits 7.0x the tokens (1943 vs 277 per post - the profile sets no max_tokens, the direct call sends max_tokens=512) and carries a 4.2x larger prompt (1290 vs 308 tokens: agent system prompt + SOUL). Decode alone accounts for 85.6% of the Hermes wall time."
+  },
+  "publication_note": "Measurements only. Host paths, PIDs, GPU UUIDs and host setup notes were removed before publication; no number in this file was changed."
+}

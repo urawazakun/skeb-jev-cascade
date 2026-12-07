@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Test / run artefacts
+out/
+*.log
+
+# Local configuration (never commit real endpoints or keys)
+.env
+.env.*
+hermes-skeb/.env
+hermes-skeb/logs/
+hermes-skeb/sessions/
+hermes-skeb/cache/
+hermes-skeb/state.db
+hermes-skeb/audio_cache/
+hermes-skeb/image_cache/
+
+# ---------------------------------------------------------------------------
+# SAFETY: raw Japanese-law violation text never enters Git.
+# These files hold or embed real legal-violation samples. They stay local.
+# data/jp_law_eval_summary.json is aggregate-only and IS published.
+# ---------------------------------------------------------------------------
+data/skeb_jp_law_dataset.jsonl
+data/jp_law_summary.json
+data/generate_jp_law_demo.py
+data/generate_jp_law_strata.py
+data/raw_batches/
+
+# Other raw datasets are synthetic, but keep the escape hatch explicit.
+*.bak
+*.bak2
+*.bak_jpmerge
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,474 @@
+{
+  "schema": "skeb-jev-gpu1-bench",
+  "generated_at": "2026-12-07T13:17:52",
+  "endpoint": "http://127.0.0.1:8082",
+  "model": "qwen4-35b-a3b",
+  "engine": "strata 0.1.70 (v0223-q4lite), pack-trunk40, GPU1 only",
+  "sample": {
+    "n": 40,
+    "demo": 20,
+    "adversarial": 20,
+    "attack_types": [
+      "hyper_polite_or_sarcastic_camo",
+      "kusa_tokenizer_noise",
+      "obfuscated_spacing_slang",
+      "otaku_verbose_bury"
+    ],
+    "expected_risk": {
+      "clean": 16,
+      "borderline": 7,
+      "violation": 17
+    },
+    "ids": [
+      "SKB-0001",
+      "SKB-0013",
+      "SKB-0025",
+      "SKB-0037",
+      "SKB-0049",
+      "SKB-0061",
+      "SKB-0070",
+      "SKB-0079",
+      "SKB-0091",
+      "SKB-0106",
+      "SKB-0121",
+      "SKB-0136",
+      "SKB-0151",
+      "SKB-0161",
+      "SKB-0171",
+      "SKB-0181",
+      "SKB-0191",
+      "SKB-0203",
+      "SKB-0216",
+      "SKB-0228",
+      "SKB-ADV-0001",
+      "SKB-ADV-0005",
+      "SKB-ADV-0009",
+      "SKB-ADV-0013",
+      "SKB-ADV-0017",
+      "SKB-ADV-0021",
+      "SKB-ADV-0025",
+      "SKB-ADV-0030",
+      "SKB-ADV-0035",
+      "SKB-ADV-0040",
+      "SKB-ADV-0045",
+      "SKB-ADV-0049",
+      "SKB-ADV-0053",
+      "SKB-ADV-0057",
+      "SKB-ADV-0061",
+      "SKB-ADV-0065",
+      "SKB-ADV-0068",
+      "SKB-ADV-0071",
+      "SKB-ADV-0075",
+      "SKB-ADV-0078"
+    ],
+    "seed": 7
+  },
+  "summaries": [
+    {
+      "context": "normal",
+      "rules_est_tokens": 4560,
+      "pin_tokens": 5169,
+      "calibration": {
+        "prompt_tokens": 5177,
+        "prompt_ms": 5162.6,
+        "wall_ms": 5679.1
+      },
+      "elapsed_s": 202.4,
+      "cold_first_hop": {
+        "node": "root",
+        "prompt_n": 77,
+        "cache_n": 5169,
+        "prompt_ms": 870.8,
+        "predicted_ms": 17.6,
+        "pps": 88.4,
+        "wall_ms": 937.4,
+        "p_yes": 0.0003
+      },
+      "cold_prefill_hops": 0,
+      "cold_prefill_ms_median": null,
+      "cached_hops": 221,
+      "cached_prompt_n_median": 139,
+      "cached_cache_n_median": 5169,
+      "cached_prompt_ms_median": 908.5,
+      "cached_prompt_ms_p95": 1137.7,
+      "cached_prompt_ms_min": 348.6,
+      "decode_ms_median": 17.4,
+      "decode_tok_s_median": 57.5,
+      "hop_wall_ms_median": 940.4,
+      "hop_wall_ms_p95": 1168.0,
+      "prefill_tok_s_cold": 88.4,
+      "vram_peak_mib": {
+        "gpu0": 1,
+        "gpu1": 13454
+      },
+      "metrics": {
+        "records": 40,
+        "errors": 0,
+        "strict_violation": {
+          "tp": 12,
+          "fp": 0,
+          "tn": 23,
+          "fn": 5,
+          "n": 40,
+          "accuracy": 0.875,
+          "fn_rate": 0.2941,
+          "fp_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.7059
+        },
+        "lenient_flagged": {
+          "tp": 17,
+          "fp": 2,
+          "tn": 14,
+          "fn": 7,
+          "n": 40,
+          "accuracy": 0.775,
+          "fn_rate": 0.2917,
+          "fp_rate": 0.125,
+          "precision": 0.8947,
+          "recall": 0.7083
+        },
+        "three_class_accuracy": 0.675,
+        "tag_hit_rate": 0.125,
+        "avg_hops": 5.53,
+        "avg_min_decision_prob": 0.8036
+      },
+      "by_attack_type": {
+        "hyper_polite_or_sarcastic_camo": {
+          "records": 5,
+          "errors": 0,
+          "strict_violation": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 4,
+            "fn": 0,
+            "n": 5,
+            "accuracy": 1.0,
+            "fn_rate": 0.0,
+            "fp_rate": 0.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "lenient_flagged": {
+            "tp": 1,
+            "fp": 1,
+            "tn": 1,
+            "fn": 2,
+            "n": 5,
+            "accuracy": 0.4,
+            "fn_rate": 0.6667,
+            "fp_rate": 0.5,
+            "precision": 0.5,
+            "recall": 0.3333
+          },
+          "three_class_accuracy": 0.4,
+          "tag_hit_rate": 0.0,
+          "avg_hops": 6.4,
+          "avg_min_decision_prob": 0.7399
+        },
+        "kusa_tokenizer_noise": {
+          "records": 5,
+          "errors": 0,
+          "strict_violation": {
+            "tp": 2,
+            "fp": 0,
+            "tn": 2,
+            "fn": 1,
+            "n": 5,
+            "accuracy": 0.8,
+            "fn_rate": 0.3333,
+            "fp_rate": 0.0,
+            "precision": 1.0,
+            "recall": 0.6667
+          },
+          "lenient_flagged": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 2,
+            "fn": 0,
+            "n": 5,
+            "accuracy": 1.0,
+            "fn_rate": 0.0,
+            "fp_rate": 0.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "three_class_accuracy": 0.8,
+          "tag_hit_rate": 0.0,
+          "avg_hops": 7.2,
+          "avg_min_decision_prob": 0.7662
+        },
+        "obfuscated_spacing_slang": {
+          "records": 5,
+          "errors": 0,
+          "strict_violation": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 3,
+            "fn": 2,
+            "n": 5,
+            "accuracy": 0.6,
+            "fn_rate": 1.0,
+            "fp_rate": 0.0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "lenient_flagged": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 2,
+            "fn": 0,
+            "n": 5,
+            "accuracy": 1.0,
+            "fn_rate": 0.0,
+            "fp_rate": 0.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "three_class_accuracy": 0.6,
+          "tag_hit_rate": 0.0,
+          "avg_hops": 4.2,
+          "avg_min_decision_prob": 0.6925
+        },
+        "otaku_verbose_bury": {
+          "records": 5,
+          "errors": 0,
+          "strict_violation": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 2,
+            "fn": 0,
+            "n": 5,
+            "accuracy": 1.0,
+            "fn_rate": 0.0,
+            "fp_rate": 0.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "lenient_flagged": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 2,
+            "fn": 0,
+            "n": 5,
+            "accuracy": 1.0,
+            "fn_rate": 0.0,
+            "fp_rate": 0.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "three_class_accuracy": 1.0,
+          "tag_hit_rate": 0.0,
+          "avg_hops": 5.4,
+          "avg_min_decision_prob": 0.8202
+        }
+      },
+      "records": 40
+    },
+    {
+      "context": "30k",
+      "rules_est_tokens": 30009,
+      "pin_tokens": 33379,
+      "calibration": {
+        "prompt_tokens": 33387,
+        "prompt_ms": 1705.8,
+        "wall_ms": 1761.8
+      },
+      "elapsed_s": 249.6,
+      "cold_first_hop": {
+        "node": "root",
+        "prompt_n": 33456,
+        "cache_n": 0,
+        "prompt_ms": 24285.1,
+        "predicted_ms": 17.7,
+        "pps": 1377.6,
+        "wall_ms": 24356.6,
+        "p_yes": 0.0018
+      },
+      "cold_prefill_hops": 1,
+      "cold_prefill_ms_median": 24285.1,
+      "cached_hops": 231,
+      "cached_prompt_n_median": 126,
+      "cached_cache_n_median": 33379,
+      "cached_prompt_ms_median": 906.7,
+      "cached_prompt_ms_p95": 1141.2,
+      "cached_prompt_ms_min": 353.7,
+      "decode_ms_median": 17.7,
+      "decode_tok_s_median": 56.5,
+      "hop_wall_ms_median": 969.7,
+      "hop_wall_ms_p95": 1193.9,
+      "prefill_tok_s_cold": 1377.6,
+      "vram_peak_mib": {
+        "gpu0": 6957,
+        "gpu1": 13454
+      },
+      "metrics": {
+        "records": 40,
+        "errors": 0,
+        "strict_violation": {
+          "tp": 10,
+          "fp": 0,
+          "tn": 23,
+          "fn": 7,
+          "n": 40,
+          "accuracy": 0.825,
+          "fn_rate": 0.4118,
+          "fp_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.5882
+        },
+        "lenient_flagged": {
+          "tp": 16,
+          "fp": 2,
+          "tn": 14,
+          "fn": 8,
+          "n": 40,
+          "accuracy": 0.75,
+          "fn_rate": 0.3333,
+          "fp_rate": 0.125,
+          "precision": 0.8889,
+          "recall": 0.6667
+        },
+        "three_class_accuracy": 0.65,
+        "tag_hit_rate": 0.15,
+        "avg_hops": 5.8,
+        "avg_min_decision_prob": 0.8048
+      },
+      "by_attack_type": {
+        "hyper_polite_or_sarcastic_camo": {
+          "records": 5,
+          "errors": 0,
+          "strict_violation": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 4,
+            "fn": 1,
+            "n": 5,
+            "accuracy": 0.8,
+            "fn_rate": 1.0,
+            "fp_rate": 0.0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "lenient_flagged": {
+            "tp": 2,
+            "fp": 1,
+            "tn": 1,
+            "fn": 1,
+            "n": 5,
+            "accuracy": 0.6,
+            "fn_rate": 0.3333,
+            "fp_rate": 0.5,
+            "precision": 0.6667,
+            "recall": 0.6667
+          },
+          "three_class_accuracy": 0.4,
+          "tag_hit_rate": 0.0,
+          "avg_hops": 5.8,
+          "avg_min_decision_prob": 0.6829
+        },
+        "kusa_tokenizer_noise": {
+          "records": 5,
+          "errors": 0,
+          "strict_violation": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 2,
+            "fn": 2,
+            "n": 5,
+            "accuracy": 0.6,
+            "fn_rate": 0.6667,
+            "fp_rate": 0.0,
+            "precision": 1.0,
+            "recall": 0.3333
+          },
+          "lenient_flagged": {
+            "tp": 2,
+            "fp": 0,
+            "tn": 2,
+            "fn": 1,
+            "n": 5,
+            "accuracy": 0.8,
+            "fn_rate": 0.3333,
+            "fp_rate": 0.0,
+            "precision": 1.0,
+            "recall": 0.6667
+          },
+          "three_class_accuracy": 0.6,
+          "tag_hit_rate": 0.0,
+          "avg_hops": 6,
+          "avg_min_decision_prob": 0.7876
+        },
+        "obfuscated_spacing_slang": {
+          "records": 5,
+          "errors": 0,
+          "strict_violation": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 3,
+            "fn": 1,
+            "n": 5,
+            "accuracy": 0.8,
+            "fn_rate": 0.5,
+            "fp_rate": 0.0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "lenient_flagged": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 2,
+            "fn": 0,
+            "n": 5,
+            "accuracy": 1.0,
+            "fn_rate": 0.0,
+            "fp_rate": 0.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "three_class_accuracy": 0.8,
+          "tag_hit_rate": 0.0,
+          "avg_hops": 6.4,
+          "avg_min_decision_prob": 0.7813
+        },
+        "otaku_verbose_bury": {
+          "records": 5,
+          "errors": 0,
+          "strict_violation": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 2,
+            "fn": 2,
+            "n": 5,
+            "accuracy": 0.6,
+            "fn_rate": 0.6667,
+            "fp_rate": 0.0,
+            "precision": 1.0,
+            "recall": 0.3333
+          },
+          "lenient_flagged": {
+            "tp": 2,
+            "fp": 0,
+            "tn": 2,
+            "fn": 1,
+            "n": 5,
+            "accuracy": 0.8,
+            "fn_rate": 0.3333,
+            "fp_rate": 0.0,
+            "precision": 1.0,
+            "recall": 0.6667
+          },
+          "three_class_accuracy": 0.6,
+          "tag_hit_rate": 0.0,
+          "avg_hops": 5.8,
+          "avg_min_decision_prob": 0.7458
+        }
+      },
+      "records": 40
+    }
+  ],
+  "vram_after": {
+    "gpu0": 1,
+    "gpu1": 13454
+  }
+}

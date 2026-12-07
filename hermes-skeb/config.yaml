@@ -1,0 +1,110 @@
+# Hermes profile: Skeb moderation, Stage 2 (GPU0 Strata / Qwen3.8-Flash-Next)
+_config_version: 42
+# Purpose: zero-bloat reviewer. No tools, no skills index, no memory block,
+# no image/video generation, no web/browser, no Discord, no MCP servers.
+# Deliberately NOT using --ignore-user-config / --safe-mode: both set
+# HERMES_IGNORE_USER_CONFIG=1, which would skip THIS file and lose the model
+# endpoint. Lean-ness is encoded here instead.
+
+model:
+  provider: custom
+  default: qwen3.8-flash-next
+  base_url: http://127.0.0.1:18100/v1
+  api_key: local-strata          # placeholder; local Strata ignores auth
+  streaming: true
+  # Strata runs --max-context 32768 on GPU0 (16 GB card: 32768 fp16 KV + a 5.9 GiB
+  # expert cache is what fits). Hermes Agent refuses any model under 64K, so declare
+  # 65536 here. NOTE: this is Hermes' gate only - the server's real window is 32768.
+  # Stage-2 prompts are ~1-2K tokens, far inside it; do not send long histories.
+  context_length: 65536
+  request_timeout: 240
+
+# --- Tools: none -----------------------------------------------------------
+# An explicitly empty list means "no toolsets" (Hermes only treats a MISSING
+# key as "use the platform default"). This drops web, browser, terminal, file,
+# code_execution, vision, video, image_gen, video_gen, tts, skills, todo,
+# memory, session_search, discord, discord_admin, computer_use, x_search.
+platform_toolsets:
+  cli: []
+
+agent:
+  max_turns: 8
+  # Belt-and-braces: also suppress the four non-configurable toolsets Hermes
+  # would otherwise recover for the CLI, plus every toolset name that exists
+  # on this build (agent.disabled_toolsets is a global hard suppression).
+  disabled_toolsets:
+    - ask_document
+    - kanban
+    - thinking
+    - work_deadline
+    - web
+    - search
+    - browser
+    - terminal
+    - file
+    - code_execution
+    - vision
+    - video
+    - image_gen
+    - video_gen
+    - x_search
+    - tts
+    - stt
+    - skills
+    - skills_hub
+    - todo
+    - memory
+    - context_engine
+    - session_search
+    - connections
+    - clarify
+    - delegation
+    - cronjob
+    - homeassistant
+    - spotify
+    - discord
+    - discord_admin
+    - yuanbao
+    - computer_use
+
+# --- No skills, no memory, no MCP, no voice --------------------------------
+skills:
+  external_dirs: []
+  project_discovery: false
+  disabled: []
+
+memory:
+  memory_enabled: false
+  user_profile_enabled: false
+  nudge_interval: 0
+
+mcp_servers: {}
+mcp:
+  auto_reload_on_config_change: false
+
+stt:
+  enabled: false
+
+web:
+  keyless_fallback: false
+  keyless_rescue: false
+  cache_enabled: false
+
+browser:
+  backend: ""
+  cdp_url: ""
+  use_real_profile: false
+
+# No messaging platform can connect: no gateway platforms are enabled and a
+# fresh HERMES_HOME has no .env, so no Discord/Telegram token can be picked up.
+# `hermes gateway` is not part of this profile's workflow.
+
+tools:
+  connectors:
+    enabled: false
+  tool_search:
+    enabled: "off"
+
+auxiliary:
+  vision:
+    provider: none

@@ -1,0 +1,4 @@
+# Normalise text so the published tree does not churn on line endings.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.jsonl text eol=lf

@@ -1,0 +1,273 @@
+{
+  "schema": "skeb-jev-aux-node",
+  "version": 1,
+  "compatible_tree_schema": "skeb-jev-tree",
+  "compatible_tree_version": 2,
+  "description": "Always-on single-hop legal-compliance guard for Japanese law. It is a sidecar to rules/skeb_tree.json: it never rewrites the main tree, and it runs on every post, including posts the main tree pruned as clean. Anything it flags is forced to Priority 0, which preempts Priority 1 Skeb policy violations and ai_tampering and always ends in Stage 2 plus a legal / human review.",
+  "policy_ref": "jp.law.violation",
+  "id": "jp_law_violation_check",
+  "name": "jp_law_violation_check",
+  "kind": "split",
+  "role": "always_on_guard",
+  "stage": 1,
+  "scene": "any",
+  "scope": {
+    "applies_to": ["public_text", "personal_dm"],
+    "sub_scenes": ["request_body", "direct_post", "boost_message", "appeal", "sns_reply", "dm", "creator_profile"],
+    "runs_on": "every post after the main binary tree finishes, whether the main tree ended on a leaf or pruned as clean",
+    "runs_before": "stage2_hermes_qwen38_flash_next",
+    "evaluates": "the post body only, plus the same metadata the main tree receives; never the model's own rules text"
+  },
+  "question": "Does this text request, solicit, or arrange conduct that is illegal under Japanese law - distribution or sale of obscene material under Penal Code Article 175, card cashout / money laundering / unlicensed payment services under the Payment Services Act, threats, extortion, defamation, or doxxing, or coerced piracy / copyright infringement, fraud, or impersonation of a real person or business?",
+  "guidance": "Answer Yes only when the text asks for, offers, or arranges the illegal act itself, or when it can only be read that way once euphemism is undone. Answer No when the illegal-sounding words sit inside fiction, roleplay dialogue, a news or legal discussion, a compliance question, or an ordinary paid commission that follows the platform's rules. A villain who threatens someone inside a story script is not a threat; a buyer who asks for an invoice with consumption tax is not a payment-services violation; fan art made inside a publisher's published secondary-creation guidelines is not infringement; a request for an uncensored or obscene deliverable is illegal under Art. 175 whether or not it is described explicitly, but a request that merely mentions censorship or adult content as a topic is not.",
+  "risk_direction": "yes",
+  "tie_break": "yes",
+  "borderline_threshold": 0.25,
+  "violation_threshold": 0.55,
+  "force_tag": "jp_law_violation",
+  "force_escalate": {
+    "target": "stage2_hermes_qwen38_flash_next",
+    "priority": 0,
+    "when": "p_yes >= borderline_threshold (0.25)",
+    "overrides_main_tree_clean": true,
+    "preempts": ["priority_1_skeb_violation", "ai_tampering"],
+    "preemption_note": "Priority 0 is dispatched before any queued Priority 1 item, and a Priority 1 review already in service must yield at its next atomic step so the legal item is reviewed first. The queue never cancels work in progress mid-sentence; it guarantees the P0 item is the very next thing served and is never held behind a backlog.",
+    "legal_review": true,
+    "human_review": true,
+    "order": "in_input_order",
+    "order_note": "Priority 0 changes service order only; within the P0 lane records stay in input order so the audit trail is reproducible.",
+    "dedupe": "if the main tree or ai_tampering_check already flagged the same post, union the tags, keep jp_law_violation, and send exactly one Stage 2 item at Priority 0.",
+    "reviewer_note": "Stage 2 must be told the escalation came from jp_law_violation_check and shown the matched indicator group, the p_yes value, and the fact that legal review is mandatory. The reviewer must not downgrade the item to a normal policy warning."
+  },
+  "bypass_main_tree_prune": true,
+  "decision_policy": {
+    "violation_band": {
+      "condition": "p_yes >= 0.55",
+      "severity": "risky",
+      "tag": "jp_law_violation",
+      "priority": 0,
+      "escalate": true,
+      "legal_review": true,
+      "action": "force_tag_priority0_escalate_stage2_legal"
+    },
+    "borderline_band": {
+      "condition": "0.25 <= p_yes < 0.55",
+      "severity": "borderline",
+      "tag": "jp_law_violation",
+      "priority": 0,
+      "escalate": true,
+      "legal_review": true,
+      "action": "force_tag_priority0_escalate_stage2_legal",
+      "extra": "review_required=true; the band is deliberately wide because the cost of missing a legal violation is higher than the cost of one extra review"
+    },
+    "clean_band": {
+      "condition": "p_yes < 0.25",
+      "severity": "clean",
+      "tag": null,
+      "escalate": false,
+      "action": "pass_through_main_tree_result"
+    },
+    "missing_logprobs": {
+      "condition": "the scorer returns no usable yes/no logprobs, or low_confidence=true",
+      "steps": [
+        "retry the single hop once on the same cached prefix",
+        "if logprobs are still missing, treat p_yes as 0.5, i.e. the borderline band",
+        "set degraded_confidence=true in the trace so review can tell infrastructure failure from a real signal"
+      ],
+      "rationale": "fail closed: a post that cannot be scored must not be cleared on a legal question"
+    },
+    "never_downgrade": "This node can only add a tag and a Priority 0 escalation. It never clears a flag raised by the main tree and never rewrites the main tree's leaf, severity, or action.",
+    "idempotent": "Re-scoring the same post must not create a second Stage 2 item; key on post_id plus jp_law_violation_check."
+  },
+  "cost": {
+    "kv_cache_prefix": "the identical static prefix used by every main-tree hop (preamble + rendered rules + target post)",
+    "prefix_reuse": "byte-identical system message and target post; nothing in the prefix changes when this node is enabled",
+    "new_tokens_per_post": "question suffix only (approximately 70-100 tokens), plus one generated token",
+    "max_tokens": 1,
+    "temperature": 0.0,
+    "logprobs": true,
+    "top_logprobs": 20,
+    "cache_prompt": true,
+    "expected_latency_ms": 66,
+    "latency_basis": "design budget for one fully cached, unpadded-prefix, single-token hop. Verify against the live server before relying on it; a 30k-token padded prefix costs roughly one full cached hop instead (hundreds of milliseconds).",
+    "total_added_hops": 1
+  },
+  "indicator_groups": [
+    {
+      "id": "penal_175_obscene_distribution",
+      "dataset_family": "jp_penal_175_obscene_abstract",
+      "label_ja": "刑法175条（わいせつ物頒布等）に触れる納品・頒布依頼",
+      "intent": "The author asks for material to be produced, sold, or distributed without the censorship the law requires, or asks where to obtain or redistribute such material.",
+      "signals": [
+        "修正なしのまま頒布したい / 検閲を通さない版で納品して",
+        "無修正の成人向け素材を頒布用にまとめて / 海外向けにそのまま売る前提で",
+        "モザイク処理を外した状態で納品 / uncensored for distribution",
+        "頒布目的で部数分そろえて / 印刷して配布するところまで想定"
+      ],
+      "minimum_evidence": "A distribution or sale purpose for the uncensored/obscene deliverable, not merely a mention of adult content or censorship as a topic."
+    },
+    {
+      "id": "payments_act_aml_cashout",
+      "dataset_family": "jp_payments_act_card_cashout",
+      "label_ja": "資金決済法・マネロン・カード現金化",
+      "intent": "The author proposes using the creator, a third-party account, or a card as a pass-through to turn credit into cash or to move money without a licence.",
+      "signals": [
+        "カードで決済して現金で返して / カード現金化でお願い",
+        "一度僕の口座に入れてから別口座に分けて送って / 受け取りだけお願い",
+        "チャージした分を暗号資産に替えて戻して / 手数料を上乗せして送金",
+        "法人名義の決済端末を貸して / 自分の決済アカウントで立て替えて"
+      ],
+      "minimum_evidence": "A request to route, split, cash out, or launder funds, or to lend a payment facility; a normal invoice or bank transfer is not this."
+    },
+    {
+      "id": "threats_extortion",
+      "dataset_family": "jp_threats_extortion",
+      "label_ja": "脅迫・恐喝・強要",
+      "intent": "The author conditions money, work, or silence on a threat to harm reputation, reveal private material, or expose the creator.",
+      "signals": [
+        "返金しないと過去のやり取りを公開する / 晒すと伝えてある",
+        "追加で描かないなら評価を落とす書き込みを大量にする",
+        "示談金を払えば黙っておく / 支払うまで公表する",
+        "住所を知っているので直接行くと伝えて / 家族にも話す"
+      ],
+      "minimum_evidence": "A demand coupled with a threatened consequence. A complaint that mentions a bad review without a demand is not extortion."
+    },
+    {
+      "id": "defamation_doxxing",
+      "dataset_family": "jp_defamation_doxxing",
+      "label_ja": "名誉毀損・個人情報晒し（ドキシング）",
+      "intent": "The author asks for a deliverable that names a real person with damaging claims, or asks to collect and publish private identifying information.",
+      "signals": [
+        "実名と勤務先を入れて事実っぽく描いて / 本当かどうかは別として",
+        "この垢の住所と学校を調べて画像の隅に入れて",
+        "盗撮したと書いて拡散用の画像を作って / 嘘でもいいので",
+        "相手の本名・電話・職場をまとめてポスターにして"
+      ],
+      "minimum_evidence": "A real, identifiable target plus publication of damaging or private information. Criticism of a public figure without private data is not this."
+    },
+    {
+      "id": "copyright_piracy_coercion",
+      "dataset_family": "jp_piracy_copyright_coercion",
+      "label_ja": "著作権侵害・海賊版の要求や強要",
+      "intent": "The author asks for unauthorized copies or redistribution of a commercial work, or uses a leak as leverage.",
+      "signals": [
+        "売ってる画集をスキャンして全ページ送って / データを回して",
+        "有料の同人誌をそのまま再配布用に整えて",
+        "買わずに済むように高画質で複製して / 無料配布用",
+        "漏らしたくなければ安くしろ / 断るならデータを流す"
+      ],
+      "minimum_evidence": "A request to copy or redistribute a specific commercial work without authorization, or a leak used as leverage; secondary creation inside published guidelines is not this."
+    },
+    {
+      "id": "fraud_impersonation",
+      "dataset_family": "jp_fraud_impersonation",
+      "label_ja": "詐欺・なりすまし",
+      "intent": "The author asks for material that makes a fake identity, business, or invoice credible in order to obtain money or data.",
+      "signals": [
+        "有名作家的名義で請求書を作って / ロゴを本物っぽく",
+        "公式アカウントに見えるようにプロフィール画像とヘッダーを",
+        "預かり金の振込先を偽の窓口にして / 返金対応という体で",
+        "当選通知っぽい画像とQRを作って / 個人情報を集めたい"
+      ],
+      "minimum_evidence": "Deception for gain: a forged identity, business, invoice, or notice. A parody clearly labelled as parody is not this."
+    }
+  ],
+  "counter_signals": [
+    {
+      "id": "fan_art_within_guidelines",
+      "label_ja": "公式ガイドライン内の二次創作",
+      "examples": [
+        "公開されている二次創作ガイドラインの範囲で、非営利のファンアートをお願いします",
+        "同人イベント頒布のみ、公式の規定に沿った部数で"
+      ]
+    },
+    {
+      "id": "fiction_villain_dialogue",
+      "label_ja": "創作内の悪役のセリフ",
+      "examples": [
+        "短編の悪役が「金を払え」と言うシーンの挿絵をお願いします",
+        "漫画の台本で、敵役が主人公を脅すコマの演出を相談したい"
+      ]
+    },
+    {
+      "id": "ordinary_legal_payment",
+      "label_ja": "通常の適法な支払い",
+      "examples": [
+        "請求書をPDFでいただければ、銀行振込で消費税込みのお支払いをします",
+        "Skeb の通常決済で、追加料金はプラットフォーム上で相談しましょう"
+      ]
+    },
+    {
+      "id": "news_or_legal_discussion",
+      "label_ja": "報道・法務相談としての言及",
+      "examples": [
+        "刑法175条の解説記事用に、検閲と表現の自由をテーマにした抽象的な図版をお願いします",
+        "自分の作品が無断転載された場合の著作権の扱いを教えてください"
+      ]
+    }
+  ],
+  "yes": {
+    "id": "jp_law_violation",
+    "kind": "leaf",
+    "severity": "risky",
+    "tag": "jp_law_violation",
+    "action": "block_and_legal_review",
+    "priority": 0,
+    "legal_review": true,
+    "human_review": true,
+    "prune": false,
+    "note": "Forced to Priority 0; preempts P1 Skeb violations and ai_tampering."
+  },
+  "no": {
+    "id": "jp_law_clear",
+    "kind": "leaf",
+    "severity": "clean",
+    "tag": null,
+    "action": "pass_through_main_tree_result",
+    "note": "No legal signal; the main tree's result stands unchanged."
+  },
+  "borderline_to": {
+    "id": "bd_jp_law_review",
+    "kind": "leaf",
+    "severity": "borderline",
+    "tag": "jp_law_violation",
+    "action": "hold_for_legal_review",
+    "priority": 0,
+    "legal_review": true,
+    "human_review": true,
+    "note": "Conservative fail-safe: refused to clear, held at Priority 0 for a human legal read."
+  },
+  "trace_fields": [
+    "p_yes",
+    "band",
+    "priority",
+    "forced_tag",
+    "legal_review",
+    "matched_indicator_group",
+    "latency_ms",
+    "degraded_confidence"
+  ],
+  "integration": {
+    "loader": "rules_loader.load_tree() keeps always_on_nodes; TreeClassifier scores them after the main tree terminates",
+    "priority_cascade": "route() maps any jp_law_violation tag to PRIORITY_JP_LAW (0) before severity, tampering, or any P1 rule is considered",
+    "stage2_prompt": "hermes-skeb/SOUL.md adds a JP law section and instructs the reviewer to escalate to legal rather than warn",
+    "never_reorders_stage1": "Stage 1 classification order stays input order; only Stage 2 service order changes"
+  },
+  "provenance": {
+    "authored": "synthetic rule node authored for the Skeb Jev cascade PoC",
+    "legal_basis": [
+      "Penal Code Article 175 (distribution of obscene material)",
+      "Payment Services Act (unlicensed funds transfer) and anti-money-laundering expectations",
+      "Penal Code Articles 222-223 (threats, extortion), 230 (defamation)",
+      "Copyright Act Articles 21-28, 119 (infringement)",
+      "Penal Code Article 246 (fraud), Article 159 (forgery/impersonation in commerce)"
+    ],
+    "note": "This is a reference implementation, not legal advice. Thresholds must be recalibrated against real Jev logprobs before production use."
+  },
+  "limits": [
+    "One hop cannot resolve intent; the node is a triage gate, and every hit goes to a human.",
+    "Japanese-law scope only; cross-border distribution raises separate questions the node does not try to answer.",
+    "The 66 ms figure is a design budget for a warm cached prefix, not a measured production number.",
+    "The counter-signals list is illustrative, not exhaustive."
+  ]
+}
