@@ -4,10 +4,10 @@ Skeb の依頼文・DM・プロフィール文を対象にした、**2 段構成
 
 - **Stage 1 — Jev 二分木**: シーン分岐する yes/no 二分木をローカルモデルで 1 ホップずつ採点します。1 ホップ = 1 トークン生成で、`logprobs` から較正済みの確率を取り出します。
 - **Stage 1.5 — 常時ガード (always-on)**: 木が終了したあと、**必ず** 追加 2 ホップだけ実行します（`jp_law_violation_check` → `ai_tampering_check`）。木が「クリーン」で枝刈りした投稿でも、日本法上の違法行為の依頼や AI 審査を騙す意図があれば Stage 2 へ強制エスカレーションします。
-- **Stage 2 — 逐次レビュー**: エスカレーションされた投稿だけを、入力順を厳守して 1 件ずつレビューします（Hermes / OpenAI 互換エンドポイント / モック）。
+- **Stage 2 — 逐次レビュー**: エスカレーションされた投稿だけを、入力順を厳守して 1 件ずつレビューします。既定は **Strata / llama.cpp の OpenAI 互換エンドポイントを直接叩く**モード（固定 system + 最小 user + `cache_prompt`、`max_tokens` なし）で、Hermes CLI は監査用の任意経路、モックはオフライン用です。
 - **4 段優先度キュー** (`priority_cascade.py`): P0（日本法違反の疑い）は最優先で割り込み、法務・人間レビューを必須にします。P1（Skeb 規約違反 or AI 改ざん）は即時割り込み、P2（境界）は空き時間にだけ処理、P3（クリーン）は空き時間の監査に回します。20 分 SLA を守るための部分です。
 
-> **実測サマリ（V100 16GB ×2 の PoC）**: Stage 1 = 5.62 s/投稿（Precision 1.000 / Recall 0.588）、Stage 2 = **13.5 s/件**（Strata direct, `max_tokens=512`, 12/12 ok, rubric 3/3）。20% エスカレーション（120 件中 24 件）は **324 s（5.4 分）**で、20 分 SLA の内側に Priority 3 監査の余剰を残します。詳細は `reports/`。
+> **実測サマリ（V100 16GB ×2 の PoC）**: Stage 1 = 5.62 s/投稿（Precision 1.000 / Recall 0.588）、Stage 2 = **13.5 s/件**（Strata direct、条件を揃えた比較測定として `max_tokens=512`、12/12 ok、rubric 3/3）。20% エスカレーション（120 件中 24 件）は **324 s（5.4 分）**で、20 分 SLA の内側に Priority 3 監査の余剰を残します。出荷時の既定は `max_tokens` を送らない構成で、易しい例は短く・難しい例は深く考えます（後述の設計節）。詳細は `reports/`。
 
 ```
 投稿 JSONL
@@ -75,18 +75,19 @@ python make_sla_report.py
 | `rules/skeb_tree.json` | 判定木の唯一の正（v3: `always_on_nodes` に法的ゲートと改ざんガードを同梱） |
 | `rules/ai_tampering_node.json` | 常時ガード `ai_tampering_check` 単体の定義（参照用） |
 | `rules/jp_law_violation_node.json` | 常時ガード `jp_law_violation_check`（Priority 0）単体の定義 |
+| `rules/stage2_system_prompt.txt` | Stage 2 の固定 system メッセージ（コード内の定数とバイト一致。rubric の調整はここで行う） |
 | `rules_loader.py` | 木の検証・決定的なルール文の生成・トークン見積り・30k パディング |
 | `jev_client.py` | llama-server / Strata / モックの 1 トークン採点クライアント |
 | `tree_classifier.py` | 木の走査、枝刈り、境界リダイレクト、常時ガード 2 種、全トレース |
 | `priority_cascade.py` | 4 段優先度キュー（P0 法務 / P1 / P2 / P3 監査）+ FIFO 比較シミュレータ |
-| `hermes_responder.py` | Stage 2（Hermes サブプロセス / 直接 HTTP / モック）、逐次・入力順 |
+| `hermes_responder.py` | Stage 2。既定は Strata 直叩き（固定 system + 最小 user + `cache_prompt`、`max_tokens` なし）、`hermes` は監査用の任意経路、`mock` はオフライン。逐次・入力順 |
 | `cascade.py` | JSONL 入力 → JSONL + JSON + Markdown |
 | `safety.py` | パス封じ込め、秘密の伏字、GPU 単一ピンの検査 |
 | `make_sla_report.py` | `reports/gpu1_bench_raw.json` から `reports/sla_report.md` を再生成 |
 | `data/*.jsonl` | 合成データセット（デモ 240 / 敵対 80 / 改ざん 24 件）。法的リスクの生データは**公開しません** |
 | `data/jp_law_eval_summary.json` | ローカル Strata で行った法的ゲート評価の**集計のみ**（本文・抜粋・ID を含まない） |
 | `data/merge_jp_law_rules.py` | 法的ゲートを `skeb_tree.json` へ冪等にマージ |
-| `tests/` | CPU のみのユニットテスト。公開リポジトリでは 146 件中 **133 件実行・0 失敗**、13 件は非公開データ（法的サンプル本体と生成スクリプト）依存のため自動スキップされます。開発リポジトリでは 146 件すべて実行します。 |
+| `tests/` | CPU のみのユニットテスト。公開リポジトリでは 158 件中 **145 件実行・0 失敗**、13 件は非公開データ（法的サンプル本体と生成スクリプト）依存のため自動スキップされます。開発リポジトリでは 158 件すべて実行します。 |
 | `hermes-skeb/` | Stage 2 用の最小 Hermes プロファイル雛形（`api_key` はプレースホルダ）。`STAGE2_JP_LAW.md` は法的ゲート用の追補プロンプト |
 | `launch/` | GPU サーバー起動テンプレート（パスはすべて環境変数） |
 | `reports/` | 実測ベンチマークと SLA 分析 |
@@ -223,7 +224,22 @@ Stage 2（Qwen3.8-Flash-Next、GPU0 の 1 枚だけを使用）を 12 件で実�
 | 生成トークン | 3,321 | 23,319 | 7.0x |
 | 品質（rubric） | 12/12 ok, 3/3 | 12/12 ok, 3/3 | 同等 |
 
-**5.78x の差は 1 トークンあたりのコストではありません。** 両者は同じエンジンでほぼ同じ tok/s でデコードしており、差は出力トークン量（7.0x）とプロンプト長（4.2x、エージェントの system prompt + SOUL）から来ています。hermes-skeb 側が `max_tokens` を設定していないため、生成が長く伸びるのが原因です。**本番の Stage 2 は direct API（`max_tokens=512`）を既定**とし、hermes-skeb は監査用の代替経路として残します。
+**5.78x の差は 1 トークンあたりのコストではありません。** 両者は同じエンジンでほぼ同じ tok/s でデコードしており（26.2 vs 25.1）、差は出力トークン量（7.0x）とプロンプト長（4.2x、エージェントの system prompt + SOUL）から来ています。hermes-skeb 側が `max_tokens` を設定していないため生成が長く伸び、加えて 1 セッションごとに補助の title 生成呼び出しが失敗して捨てられています。
+
+上の表は**比較のために条件を揃えた測定**（direct 側も `max_tokens=512`・thinking 無効）です。出荷時の既定はこれとは別で、「思考を削らずに速い」を次の 4 点で両立させています。
+
+### Stage 2 の設計: 固定プレフィックス + 無制限 thinking の直叩き
+
+| 要素 | 実装 | 効く理由 |
+|---|---|---|
+| 固定 system | `STAGE2_STATIC_SYSTEM_PROMPT`（`rules/stage2_system_prompt.txt` とバイト一致） | 毎回バイト同一なので KV プレフィックスが再利用できる。プリフィルは動的側だけで済む |
+| 最小 user | PRIORITY / SEVERITY / TAG / HOPS + 対象本文のみ | 可変部分を小さく保つ。プロンプト長 4.2x の差がここで消える |
+| `cache_prompt=true` | 全リクエストに付与 | バッチ全体でプレフィックスを共有する |
+| `max_tokens` なし | 既定 `None`。`None` のときは JSON にキー自体を入れない | 思考を途中で切らない。易しい例は自力で短く終わり、難しい例だけ深く考える |
+
+rubric（P0 日本法 → P1 規約違反 / AI 改ざん → P2 境界 → P3 クリーン監査）、プロンプトインジェクション防御、オタク長文（otaku_verbose_bury）・草ノイズ（kusa_noise）・ネタ / ロールプレイ（meme_roleplay）の誤検知ガイダンス、出力形式は**すべて固定 system 側**にあります。動的側には判定材料しか入れないので、同じ prefix が毎回そのまま再利用されます。
+
+この構成でも品質は落ちません。rubric は 12/12 ok・3/3 で hermes-skeb と同等、同一出力は 0/12（各件を独立に判断）であることを `reports/gpu0_stage2_report.md` で確認しています。`hermes` モードは分類の再掲が必要な監査用途に残し、`mock` はオフライン検証用です。
 
 ---
 
